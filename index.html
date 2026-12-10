@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DresSync — La couture, à votre image</title>
+<meta name="description" content="DresSync : application de couture sur mesure alliant IA et savoir-faire des artisans. Configurez votre robe, discutez avec l’assistant et découvrez les 7 étapes du projet.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f1;--card:#fff;--ink:#2a1b2e;--muted:#6f6272;--line:#eadfe0;--gold:#d9a441;--rose:#e8a0b4;--dress:#e8a0b4}
+@media(prefers-color-scheme:dark){:root{--bg:#150e18;--card:#211727;--ink:#f6edf3;--muted:#b9a9bd;--line:#3a2a42}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--gold)}
+nav{position:sticky;top:0;z-index:20;background:#2b1034ee;backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;height:54px;overflow-x:auto;white-space:nowrap}
+.logo{font:500 21px 'Playfair Display',Georgia,serif;color:#fff;text-decoration:none}.logo b{color:var(--rose);font-weight:500}
+nav a{color:#e9d7e6;text-decoration:none;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+nav a.cta{margin-left:auto;background:var(--gold);color:#2b1034;padding:8px 14px;border-radius:99px;font-weight:700}
+.hero{background:radial-gradient(circle at 85% 15%,#d98a7c66,transparent 50%),linear-gradient(145deg,#2b1034,#5b2358 60%,#8e3b63);color:#fff;padding:60px 0 80px}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+.hero h1{font-size:clamp(42px,10vw,76px)}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,#f6c3d0,#f2b84b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#e9d7e6;font-size:16px;max-width:520px}
+.btn{display:inline-block;background:var(--gold);color:#2b1034;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:0;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:14px;padding:10px 14px;font-size:13px}.stat b{display:block;font:500 24px 'Playfair Display',serif;color:#f6c3d0}
+@media(min-width:760px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+.mq{background:var(--gold);color:#2b1034;overflow:hidden;white-space:nowrap;padding:10px 0;font:italic 500 19px 'Playfair Display',serif}
+.mq span{display:inline-block;padding-left:100%;animation:m 28s linear infinite}@keyframes m{to{transform:translateX(-100%)}}
+h2{font-size:clamp(30px,6vw,42px);margin:64px 0 8px}.intro{color:var(--muted);margin:0;max-width:600px}
+/* studio */
+.studio{display:grid;gap:18px;margin-top:24px}
+@media(min-width:760px){.studio{grid-template-columns:.8fr 1.2fr}}
+.stage{background:linear-gradient(160deg,#2b1034,#5b2358);border-radius:24px;padding:20px;display:grid;justify-items:center;gap:10px;color:#fff;align-content:start}
+.stage svg{width:min(210px,60vw);height:auto;filter:drop-shadow(0 14px 18px #0006)}
+.dress{fill:var(--dress);transition:fill .5s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:14px}
+label,.lab{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,select,input{font:500 14px 'DM Sans',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.seg button{cursor:pointer}.seg button[aria-pressed="true"]{background:#5b2358;color:#fff;border-color:#5b2358}
+select{width:100%}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.row3 input{width:100%}
+.sws{display:flex;gap:12px}.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line),0 2px 8px #0003}
+.sw[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:3px}
+.fiche{background:var(--bg);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;font-size:13px}
+.fiche div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:3px 0}.fiche div:last-child{border:0}.fiche b{text-align:right}
+#st{font-size:13px;font-weight:700;color:#2e9e62;min-height:20px}
+/* chat */
+.chat{background:linear-gradient(160deg,#2b1034,#5b2358);border-radius:24px;padding:18px;margin-top:24px;color:#fff;display:grid;gap:10px}
+.log{display:grid;gap:8px;max-height:320px;overflow-y:auto}
+.b{max-width:88%;padding:10px 14px;border-radius:16px;font-size:14px}
+.me{justify-self:end;background:var(--gold);color:#2b1034;border-bottom-right-radius:4px}
+.ai{background:#ffffff1f;border-bottom-left-radius:4px}.ai small{display:block;margin-top:4px;color:#f6c3d0;font-size:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{background:#ffffff1c;color:#fff;border:1px solid #ffffff40;border-radius:99px;padding:7px 13px;font:13px 'DM Sans',sans-serif;cursor:pointer}
+.ask{display:flex;gap:8px}.ask input{flex:1;background:#ffffff18;border-color:#ffffff40;color:#fff}.ask input::placeholder{color:#d9c3d6}
+/* timeline */
+.tl{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(#e8a0b4,#f2b84b,#7fc8b5,#8fa8f0,#c58be0,#f08a6b,#6fcf97)}
+.tl li{position:relative;padding-left:66px;margin-bottom:14px}
+.dot{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 5px var(--bg)}
+details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary small{font-weight:700;letter-spacing:2px;color:var(--c);font-size:11px}summary h3{font-size:21px;margin:2px 0}
+summary span{font-size:14px;color:var(--muted)}
+details p{margin:10px 0 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}details p b{color:var(--ink)}
+/* journey / fabrics / values */
+.grid{display:grid;gap:12px;margin-top:20px}
+@media(min-width:640px){.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}}
+.j{border-top:3px solid var(--c);padding-top:10px}.j b{font:500 30px 'Playfair Display',serif;color:var(--c)}.j h3{font-size:19px}.j p{margin:0;font-size:13px;color:var(--muted)}
+.fab{border-radius:18px;padding:16px;color:#2a1b2e;min-height:120px}.fab h3{font-size:22px}.fab p{margin:4px 0 0;font-size:13px}
+.v{border-radius:18px;padding:18px;color:#2a1b2e}.v h3{font-size:21px}.v p{margin:4px 0 0;font-size:14px}
+.amb{margin-top:56px;background:linear-gradient(145deg,#2b1034,#8e3b63);color:#fff;text-align:center;padding:48px 20px}
+.amb h2{margin:10px 0;font-style:italic}.amb p{max-width:560px;margin:0 auto 20px;color:#e9d7e6}
+footer{background:#1d0a24;color:#cdb7cb;text-align:center;font-size:13px;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px))}footer b{font:500 24px 'Playfair Display',serif;color:#fff}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Dres<b>Sync</b></a><a href="#studio">Studio</a><a href="#ia">Assistant</a><a href="#etapes">7 étapes</a><a href="#valeurs">Valeurs</a><a class="cta" href="#studio">Créer mon style</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div style="display:grid;gap:20px">
+<div class="eyebrow">La mode devient personnelle</div>
+<h1>Votre style.<br>Vos mesures.<br><em>Votre création.</em></h1>
+<p>DresSync réinvente la couture sur mesure en réunissant intelligence artificielle, créativité et savoir-faire des artisans. Imaginez, visualisez, puis transmettez votre fiche au couturier en quelques clics.</p>
+<div><a class="btn" href="#studio">Essayer le studio ↓</a></div>
+<div class="stats"><div class="stat"><b>7</b>étapes clés</div><div class="stat"><b>IA + RAG</b>réponses fiables</div><div class="stat"><b>100 %</b>validation humaine</div></div>
+</div>
+<svg viewBox="0 0 240 300" style="width:100%;max-width:300px;justify-self:center" aria-hidden="true"><circle cx="120" cy="150" r="120" fill="#ffffff12"/><circle cx="120" cy="150" r="88" fill="none" stroke="#f2b84b" stroke-dasharray="4 7"/><path d="M104 60h32l-6 38h-20z" fill="#f6c3d0"/><path d="M96 98h48l30 160H66z" fill="#c58be0"/><path d="M110 98l10 24 10-24" fill="#2b1034" opacity=".4"/><path d="M80 190c28 12 52 12 80 0" stroke="#fff" stroke-opacity=".6" fill="none"/><circle cx="196" cy="70" r="6" fill="#f2b84b"/><circle cx="48" cy="210" r="4" fill="#7fc8b5"/></svg>
+</div></header>
+<div class="mq"><span>✂ Créer · ◆ Visualiser · ✦ Personnaliser · ✂ Satin · Lin · Dentelle · Crêpe · Coton · ◆ La couture sans limites à l’imagination · </span></div>
+
+<main class="wrap">
+<section id="studio"><h2>Le Studio DresSync</h2>
+<p class="intro">Composez votre vêtement, entrez vos mesures et obtenez votre fiche de création. Démonstration : l’aperçu est indicatif, pas encore un rendu IA.</p>
+<div class="studio">
+<div class="stage"><svg id="sv" viewBox="0 0 200 330" aria-label="Aperçu du vêtement"></svg><div class="eyebrow" id="cap"></div></div>
+<div class="panel">
+<div><span class="lab">Vêtement</span><div class="seg" id="g"></div></div>
+<div><span class="lab">Manches</span><div class="seg" id="m"></div></div>
+<div><span class="lab">Couleur</span><div class="sws" id="c"></div></div>
+<div><label for="t">Tissu</label><select id="t"><option>Satin</option><option>Lin</option><option>Dentelle</option><option>Crêpe</option><option>Coton</option></select></div>
+<div><span class="lab">Mensurations (cm)</span><div class="row3"><input id="p" type="number" inputmode="numeric" value="88" aria-label="Poitrine"><input id="w" type="number" inputmode="numeric" value="70" aria-label="Taille"><input id="h" type="number" inputmode="numeric" value="96" aria-label="Hanches"></div><small style="color:var(--muted)">Poitrine · Taille · Hanches</small></div>
+<div class="fiche" id="f"></div>
+<button class="btn" id="send">Transmettre au couturier</button><div id="st"></div>
+</div></div></section>
+
+<section id="ia"><h2>L’assistant DresSync</h2>
+<p class="intro">Un assistant avec RAG répond à partir du catalogue, pas au hasard. S’il ne sait pas, il passe la main au couturier.</p>
+<div class="chat"><div class="log" id="log"><div class="b ai">Bonjour ! Posez-moi une question sur un tissu, un entretien ou vos données.</div></div>
+<div class="chips" id="ch"></div>
+<div class="ask"><input id="q" placeholder="Votre question…" aria-label="Votre question"><button class="btn" id="go">OK</button></div></div></section>
+
+<section id="etapes"><h2>Les 7 étapes de DresSync</h2>
+<p class="intro">Touchez une étape pour voir le détail.</p>
+<ol class="tl">
+<li style="--c:#e8a0b4"><div class="dot">🔎</div><details><summary><small>ÉTAPE 01</small><h3>Identifier le besoin</h3><span>Des envies difficiles à expliquer.</span></summary><p>Les clients ont parfois du mal à expliquer précisément leurs envies et à obtenir un vêtement parfaitement adapté. <b>Objectif :</b> clarifier le problème avant de concevoir.</p></details></li>
+<li style="--c:#f2b84b"><div class="dot">💡</div><details><summary><small>ÉTAPE 02</small><h3>Imaginer la solution</h3><span>Une application de personnalisation.</span></summary><p>Choix du modèle, du tissu, de la couleur, des mensurations et aperçu virtuel réunis dans un seul parcours.</p></details></li>
+<li style="--c:#7fc8b5"><div class="dot">🤖</div><details><summary><small>ÉTAPE 03</small><h3>Choisir l’IA</h3><span>Un assistant fiable et un outil visuel.</span></summary><p>Un assistant intelligent avec <b>RAG</b> pour répondre à partir d’informations fiables, associé à un outil de visualisation.</p></details></li>
+<li style="--c:#8fa8f0"><div class="dot">🗂️</div><details><summary><small>ÉTAPE 04</small><h3>Préparer les données</h3><span>Le carburant de l’IA.</span></summary><p>Catalogue de tissus, modèles, guides de tailles, préférences clients et informations des ateliers partenaires.</p></details></li>
+<li style="--c:#c58be0"><div class="dot">🧵</div><details><summary><small>ÉTAPE 05</small><h3>Construire le parcours</h3><span>De la configuration à la validation.</span></summary><p>Le client configure son vêtement, renseigne ses mesures, visualise une proposition puis valide ses choix.</p></details></li>
+<li style="--c:#f08a6b"><div class="dot">👗</div><details><summary><small>ÉTAPE 06</small><h3>Tester un scénario</h3><span>L’exemple d’Amira.</span></summary><p>Amira prépare une cérémonie : robe longue, tissu fluide, teinte champagne, mensurations saisies. L’assistant propose des coupes, elle ajuste les manches, valide, et la fiche part chez le couturier.</p></details></li>
+<li style="--c:#6fcf97"><div class="dot">🛡️</div><details><summary><small>ÉTAPE 07</small><h3>Agir avec responsabilité</h3><span>Confiance et validation humaine.</span></summary><p>Protéger les mensurations, varier les données, expliquer les limites de l’IA et garder une validation humaine.</p></details></li>
+</ol></section>
+
+<section><h2>De l’idée au vêtement</h2>
+<div class="grid g4">
+<div class="j" style="--c:#c58be0"><b>01</b><h3>Je compose</h3><p>Coupe, matière, couleur et finitions.</p></div>
+<div class="j" style="--c:#f2b84b"><b>02</b><h3>Je visualise</h3><p>Un aperçu indicatif pour imaginer le rendu.</p></div>
+<div class="j" style="--c:#7fc8b5"><b>03</b><h3>Je valide</h3><p>Je vérifie mes mesures et confirme la fiche.</p></div>
+<div class="j" style="--c:#f08a6b"><b>04</b><h3>Je confectionne</h3><p>Le couturier réalise le vêtement et met à jour le suivi.</p></div>
+</div></section>
+
+<section><h2>La matière au cœur du choix</h2>
+<div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div class="fab" style="background:#f6c3d0"><h3>Satin</h3><p>Fluide, brillant, très cérémonie.</p></div>
+<div class="fab" style="background:#c9dcc4"><h3>Lin</h3><p>Naturel, léger, respirant.</p></div>
+<div class="fab" style="background:#f7dca0"><h3>Dentelle</h3><p>Délicate, raffinée, ajourée.</p></div>
+<div class="fab" style="background:#c9cdf2"><h3>Crêpe</h3><p>Tombé souple, texture mate.</p></div>
+<div class="fab" style="background:#f3cdb8"><h3>Coton</h3><p>Doux, simple, quotidien.</p></div>
+</div></section>
+
+<section id="valeurs"><h2>Une innovation responsable</h2>
+<div class="grid g3">
+<div class="v" style="background:#f6c3d0"><h3>Inclusivité</h3><p>Tester les recommandations sur une diversité de morphologies.</p></div>
+<div class="v" style="background:#f7dca0"><h3>Confidentialité</h3><p>Consentement, données limitées, mensurations protégées.</p></div>
+<div class="v" style="background:#b9e2d2"><h3>Validation humaine</h3><p>Aperçus indicatifs : client et couturier ont le dernier mot.</p></div>
+</div></section>
+</main>
+
+<section class="amb"><div class="eyebrow">Notre ambition</div><h2>Un pont entre digital et couture locale.</h2><p>Innovation digitale, expérience client et valorisation du savoir-faire des artisans.</p><a class="btn" href="#studio">Créer mon style</a></section>
+<footer><b>DresSync</b><br>Créer · Visualiser · Personnaliser<br>Un concept de projet en marketing digital — E-Business.</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var G=[["Robe","robe"],["Ensemble","ens"],["Tunique","tun"]],M=[["Sans","0"],["Courtes","1"],["Longues","2"]];
+var C=[["#e8a0b4","Rose poudré"],["#7fa88a","Vert sauge"],["#34457a","Bleu nuit"],["#d9b98a","Champagne"],["#8e3b63","Prune"]];
+var S={g:0,m:1,c:0,ref:null};
+function seg(id,arr,key){var b=$(id);arr.forEach(function(a,i){var x=document.createElement("button");x.textContent=a[0];x.onclick=function(){S[key]=i;S.ref=null;draw()};b.appendChild(x)})}
+seg("g",G,"g");seg("m",M,"m");
+C.forEach(function(c,i){var b=document.createElement("button");b.className="sw";b.style.background=c[0];b.setAttribute("aria-label",c[1]);b.onclick=function(){S.c=i;S.ref=null;draw()};$("c").appendChild(b)});
+var P={robe:'M80 26h12l6 46h4l6-46h12l-3 74c26 66 54 150 64 218H19c10-68 38-152 64-218z',
+ens:'M82 26h36l6 74H76zM70 112h60l44 206H26z',
+tun:'M82 26h36l-4 50 40 170H46l40-170z'};
+var L=['','M80 26L58 44l10 22 14-18z','M80 26L52 44 38 140l16 4 24-84z'];
+function size(){var m=Math.max(+$("p").value,+$("h").value-6);return m<84?"XS":m<90?"S":m<96?"M":m<102?"L":"XL"}
+function draw(){
+ var k=G[S.g][1],s=L[S.m],mir='<g transform="matrix(-1 0 0 1 200 0)"><path class="dress" d="'+s+'"/></g>';
+ $("sv").innerHTML='<path d="M100 4c-6 0-9 6-9 12h18c0-6-3-12-9-12z" fill="#ffffff55"/><path class="dress" d="'+P[k]+'"/>'+(s?'<path class="dress" d="'+s+'"/>'+mir:'')+'<path d="M60 200c20 10 60 10 80 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="5 6" stroke-width="2"/><path d="M186 100v218M20 326h160" stroke="#f2b84b" stroke-dasharray="3 5" fill="none"/>';
+ document.documentElement.style.setProperty("--dress",C[S.c][0]);
+ [].forEach.call($("g").children,function(x,i){x.setAttribute("aria-pressed",i==S.g)});
+ [].forEach.call($("m").children,function(x,i){x.setAttribute("aria-pressed",i==S.m)});
+ [].forEach.call($("c").children,function(x,i){x.setAttribute("aria-pressed",i==S.c)});
+ $("cap").textContent=G[S.g][0]+" · "+C[S.c][1]+" · "+$("t").value;
+ $("f").innerHTML=[["Modèle",G[S.g][0]],["Tissu",$("t").value],["Couleur",C[S.c][1]],["Manches",M[S.m][0]],["Taille suggérée",size()],["Mesures",$("p").value+" / "+$("w").value+" / "+$("h").value],["Statut",S.ref?"Transmise · "+S.ref:"Brouillon"]].map(function(r){return"<div><span>"+r[0]+"</span><b>"+r[1]+"</b></div>"}).join("");
+ $("st").textContent=S.ref?"✓ Fiche "+S.ref+" transmise. Le couturier vérifie les détails avant la confection.":"";
+}
+["t","p","w","h"].forEach(function(i){$(i).oninput=function(){S.ref=null;draw()}});
+$("send").onclick=function(){S.ref="DS-"+Math.floor(1000+Math.random()*9000);draw()};
+draw();
+var KB=[["satin","Le satin est fluide et brillant, idéal pour une tenue de cérémonie. Entretien : lavage délicat à froid ou nettoyage à sec, repassage doux."],
+["lin","Le lin est naturel, léger et respirant. Il se froisse facilement : repassage à température élevée, de préférence légèrement humide."],
+["dentelle","La dentelle est délicate et raffinée. Lavage à la main ou en filet, sans essorage ni repassage appuyé."],
+["crêpe|crepe","Le crêpe a un tombé souple et un aspect mat. Lavage délicat conseillé, repassage doux."],
+["coton","Le coton est doux et facile à vivre. Lavage en machine possible, selon les indications de l’atelier."],
+["cérémonie|ceremonie|mariage","Pour une cérémonie, le catalogue suggère le satin ou le crêpe en teinte champagne, avec une coupe longue et fluide."],
+["donn|mesure|confidential|privé","Vos mensurations ne servent qu’à la fiche de création. Votre consentement est demandé et les données collectées sont limitées."]];
+function say(c,t,s){var d=document.createElement("div");d.className="b "+c;d.textContent=t;if(s){var m=document.createElement("small");m.textContent=s;d.appendChild(m)}$("log").appendChild(d);$("log").scrollTop=1e5}
+function ask(q){if(!q.trim())return;say("me",q);var l=q.toLowerCase(),r=KB.filter(function(k){return new RegExp(k[0]).test(l)})[0];
+ setTimeout(function(){r?say("ai",r[1],"Source : catalogue DresSync (démo)"):say("ai","Je n’ai pas cette information dans mon catalogue. Je transmets votre question au couturier.","Limite de l’IA · validation humaine")},350)}
+["Quel tissu pour une cérémonie ?","Entretien du satin","Mes mesures sont-elles protégées ?"].forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ask(t)};$("ch").appendChild(b)});
+$("go").onclick=function(){ask($("q").value);$("q").value=""};$("q").onkeydown=function(e){if(e.key=="Enter")$("go").click()};
+</script>
+</body>
+</html>
